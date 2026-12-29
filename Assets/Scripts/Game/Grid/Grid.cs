@@ -149,6 +149,8 @@ public class Grid : MonoBehaviour
 
         var totalScores = 10 * completedLines;
         GameEvents.AddScores?.Invoke(totalScores);
+
+        CheckIfPlayerLost();
     }
     
     private int CheckIfSquaresAreCompleted(List<int[]> data)
@@ -199,6 +201,124 @@ public class Grid : MonoBehaviour
         }
 
         return linesCompleted;
+    }
+
+    private void CheckIfPlayerLost()
+    {
+        var validShapes = 0;
+
+        for (int i = 0; i < _shapeStorage.ShapeList.Count; i++)
+        {
+            var isShapeActive = _shapeStorage.ShapeList[i].IsAnyOfSquareActive();
+            if (CheckIfShapeCanBePlacedOnGrid(_shapeStorage.ShapeList[i]) && isShapeActive)
+            {
+                if (_shapeStorage.ShapeList[i])
+                    _shapeStorage.ShapeList[i].ActivateShape();
+                validShapes++;
+            }
+        }
+
+        if (validShapes == 0)
+        {
+            // GAME OVER
+            GameEvents.GameOver?.Invoke(false);
+            Debug.Log("Game Over! No valid shapes can be placed on the grid.");
+        }
+    }
+
+    private bool CheckIfShapeCanBePlacedOnGrid(Shape currentShape)
+    {
+        var curerntShapeData = currentShape.CurrentShapeData;
+        var shapeColumns = curerntShapeData.Columns;
+        var shapeRows = curerntShapeData.Rows;
+
+        // All indexes of filled up squares. e.g.
+        // X 0
+        // X 0  => [0,2,4,5]
+        // X X
+        List<int> originalShapeFilledUpSquares = new();
+        var squareIndex = 0;
+
+        for (int rowIndex = 0; rowIndex < shapeRows; rowIndex++)
+        {
+            for (int columnIndex = 0; columnIndex < shapeColumns; columnIndex++)
+            {
+                if (curerntShapeData.Board[rowIndex].Column[columnIndex])
+                {
+                    originalShapeFilledUpSquares.Add(squareIndex);
+                }
+
+                squareIndex++;
+            }
+        }
+
+        if (currentShape.TotalActiveSquares != originalShapeFilledUpSquares.Count)
+        {
+            Debug.LogError($"Number of filled up squares in the shape data ({originalShapeFilledUpSquares.Count}) does not match the number of active squares in the shape ({currentShape.TotalActiveSquares}).");
+        }
+
+        var squareList = GetAllSquaresCombination(shapeColumns, shapeRows);
+        bool canBePlaced = false;
+
+        foreach (var number in squareList)
+        {
+            bool shapeCanBePlacedOnBoard = true;
+            foreach (var squareIndexToCheck in originalShapeFilledUpSquares)
+            {
+                var comp = _gridCells[number[squareIndexToCheck]];
+                if (comp.CellOccupied)
+                {
+                    shapeCanBePlacedOnBoard = false;
+                }
+            }
+
+            if (shapeCanBePlacedOnBoard)
+            {
+                canBePlaced = true;
+            }
+        }
+
+        return canBePlaced;
+    }
+
+    private List<int[]> GetAllSquaresCombination(int columns, int rows)
+    {
+        var squareList = new List<int[]>();
+        var lastColumnIndex = 0;
+        var lastRowIndex = 0;
+
+        int safeIndex = 0;
+
+        while (lastRowIndex + (rows - 1) < 9)
+        {
+            var rowData = new List<int>();
+
+            for (int row = lastRowIndex; row < lastRowIndex + rows; row++)
+            {
+                for (int column = lastColumnIndex; column < lastColumnIndex + columns; column++)
+                {
+                    rowData.Add(_lineIndicator.LineData[row, column]);
+                }
+            }
+
+            squareList.Add(rowData.ToArray());
+            lastRowIndex++;
+
+            if (lastColumnIndex + (columns - 1) >= 9)
+            {
+                lastRowIndex++;
+                lastColumnIndex = 0;
+            }
+
+            safeIndex++;
+            if (safeIndex > 100)
+            {
+                Debug.LogError("Safe index exceeded 100 iterations. Breaking the loop to prevent infinite loop.");
+                break;
+            }
+        }
+
+        return squareList;
     }
 
     private void OnShapeDragEnded()
