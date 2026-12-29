@@ -1,8 +1,10 @@
+using PixeLadder.EasyTransition;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class MenuButtons : MonoBehaviour
 {
+    [SerializeField] private TransitionEffect _transitionEffect;
     private void Awake()
     {
         if (!Application.isEditor)
@@ -11,6 +13,14 @@ public class MenuButtons : MonoBehaviour
     
     public void LoadScene(string name)
     {
-        SceneManager.LoadScene(name);
+        if (SceneTransitioner.Instance)
+        {
+            SceneTransitioner.Instance.LoadScene(name, _transitionEffect);
+        }
+        else
+        {
+            Debug.LogWarning("SceneTransitioner instance not found. Loading scene without transition.");
+            SceneManager.LoadScene(name);
+        }
     }
 }
