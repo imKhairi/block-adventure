@@ -47,6 +47,20 @@ public class GridCell : MonoBehaviour
         _hoverImage.gameObject.SetActive(false);
     }
 
+    // TODO: Remove this temporary method
+    public bool IsHovered()
+    {
+        return _hoverImage.gameObject.activeSelf;
+    }
+
+    public void ActivateSquare()
+    {
+        _hoverImage.gameObject.SetActive(false);
+        _activeImage.gameObject.SetActive(true);
+        _selected = true;
+        _cellOccupied = true;
+    }
+
     public void SetImage(bool setFirstImage)
     {
         _normalImage.sprite = setFirstImage

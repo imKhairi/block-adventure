@@ -227,6 +227,7 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
     public void OnEndDrag(PointerEventData eventData)
     {
         _rectTransform.localScale = _shapeDefaultScale;
+        GameEvents.ShapeDragEnded();
     }
 
     public void OnPointerDown(PointerEventData eventData)

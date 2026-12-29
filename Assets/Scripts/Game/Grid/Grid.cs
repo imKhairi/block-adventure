@@ -14,7 +14,17 @@ public class Grid : MonoBehaviour
     [SerializeField] private float _everySquareOffset = .5f;
 
     private Vector2 _offset;
-    private List<GridCell> _gridSquares = new();
+    private List<GridCell> _gridCells = new();
+
+    private void OnEnable()
+    {
+        GameEvents.ShapeDragEnded += OnShapeDragEnded;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.ShapeDragEnded -= OnShapeDragEnded;
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -42,7 +52,7 @@ public class Grid : MonoBehaviour
                 cell.name = $"Cell [{squareIndex}] ({column}, {row})";
                 cell.transform.localScale = new Vector3(_squareScale, _squareScale, _squareScale);
                 cell.SetImage(squareIndex % 2 == 0); // based on the index (even or odd)
-                _gridSquares.Add(cell);
+                _gridCells.Add(cell);
                 squareIndex++;
             }
         }
@@ -55,11 +65,11 @@ public class Grid : MonoBehaviour
         var squareGapNumber = Vector2.zero;
         bool rowMoved = false;
 
-        var squareRect = _gridSquares[0].GetComponent<RectTransform>();
+        var squareRect = _gridCells[0].GetComponent<RectTransform>();
         _offset.x = squareRect.rect.width * squareRect.transform.localScale.x + _everySquareOffset;
         _offset.y = squareRect.rect.height * squareRect.transform.localScale.y + _everySquareOffset;
 
-        foreach (var cell in _gridSquares)
+        foreach (var cell in _gridCells)
         {
             if (columnNumber + 1 > _columns)
             {
@@ -90,6 +100,17 @@ public class Grid : MonoBehaviour
             cell.RectTransform.localPosition = new(_startPosition.x + posXOffset, _startPosition.y - posYOffset, 0);
         
             columnNumber++;
+        }
+    }
+
+    private void OnShapeDragEnded()
+    {
+        foreach (var cell in _gridCells)
+        {
+            if (cell.IsHovered())
+            {
+                cell.ActivateSquare();
+            }
         }
     }
 }
