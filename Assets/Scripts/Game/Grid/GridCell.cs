@@ -12,8 +12,8 @@ public class GridCell : MonoBehaviour
     [SerializeField] private List<Sprite> _normalSprites = new();
 
     public RectTransform RectTransform => _rectTransform;
-    public bool Selected => _selected;
-    public int CellIndex => _cellIndex;
+    public bool Selected { get => _selected; set => _selected = value; }
+    public int CellIndex { get => _cellIndex; set => _cellIndex = value; }
     public bool CellOccupied => _cellOccupied;
 
     private bool _selected;
@@ -34,23 +34,41 @@ public class GridCell : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        _hoverImage.gameObject.SetActive(true);
+        if (!_cellOccupied)
+        {
+            Selected = true;
+            _hoverImage.gameObject.SetActive(true);
+        }
     }
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        _hoverImage.gameObject.SetActive(true);
+        Selected = true;
+
+        if (!_cellOccupied)
+        {
+            _hoverImage.gameObject.SetActive(true);
+        }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        _hoverImage.gameObject.SetActive(false);
+        if (!_cellOccupied)
+        {
+            Selected = false;
+            _hoverImage.gameObject.SetActive(false);
+        }
     }
 
     // TODO: Remove this temporary method
     public bool IsHovered()
     {
         return _hoverImage.gameObject.activeSelf;
+    }
+
+    public void PlaceSquare()
+    {
+        ActivateSquare();
     }
 
     public void ActivateSquare()

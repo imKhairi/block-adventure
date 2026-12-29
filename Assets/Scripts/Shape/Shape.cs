@@ -14,9 +14,12 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
     [HideInInspector]
     public ShapeData CurrentShapeData;
 
+    public int TotalActiveSquares => _totalActiveSquares;
+
     private List<ShapeSquare> _currentSquares = new();
     private RectTransform _rectTransform;
     private Vector3 _shapeDefaultScale;
+    private int _totalActiveSquares;
     private bool _shapeDraggable;
     private Canvas _canvas;
     private Vector3 _spawnLocalPosition;
@@ -30,6 +33,16 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
         _shapeDraggable = true;
         _spawnLocalPosition = _rectTransform.localPosition;
         _shapeActive = true;
+    }
+
+    private void OnEnable()
+    {
+        GameEvents.ShapeDragFailed += OnShapeDragFailed;
+    }
+
+    private void OnDisable()
+    {
+        GameEvents.ShapeDragFailed -= OnShapeDragFailed;
     }
 
     public bool IsOnStartPosition()
@@ -81,9 +94,9 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
     public void CreateShape(ShapeData shapeData)
     {
         CurrentShapeData = shapeData;
-        var totalSquareNumber = GetNumberOfSquares(shapeData);
+        _totalActiveSquares = GetNumberOfSquares(shapeData);
 
-        while (_currentSquares.Count <= totalSquareNumber)
+        while (_currentSquares.Count <= _totalActiveSquares)
         {
             var obj = Instantiate(_squarePrefab, transform);
             _currentSquares.Add(obj);
@@ -242,13 +255,9 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
         return count;
     }
 
-    public void OnPointerClick(PointerEventData eventData)
-    {
-    }
+    public void OnPointerClick(PointerEventData eventData) {}
 
-    public void OnPointerUp(PointerEventData eventData)
-    {
-    }
+    public void OnPointerUp(PointerEventData eventData) {}
 
     public void OnBeginDrag(PointerEventData eventData)
     {
@@ -273,11 +282,13 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
     public void OnEndDrag(PointerEventData eventData)
     {
         _rectTransform.localScale = _shapeDefaultScale;
-        GameEvents.ShapeDragEnded();
+        GameEvents.ShapeDragEnded?.Invoke();
     }
 
-    public void OnPointerDown(PointerEventData eventData)
+    public void OnPointerDown(PointerEventData eventData) {}
+
+    private void OnShapeDragFailed()
     {
-        
+        _rectTransform.localPosition = _spawnLocalPosition;
     }
 }

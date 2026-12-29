@@ -44,17 +44,18 @@ public class Grid : MonoBehaviour
         // 0, 1, 2, 3, 4
         // 5, 6, 7, 8, 9
 
-        int squareIndex = 0;
+        int cellIndex = 0;
         for (int row = 0; row < _rows; ++row)
         {
             for (int column = 0; column < _columns; ++column)
             {
                 var cell = Instantiate(_gridCellPrefab, transform);
-                cell.name = $"Cell [{squareIndex}] ({column}, {row})";
+                cell.name = $"Cell [{cellIndex}] ({column}, {row})";
+                cell.CellIndex = cellIndex;
                 cell.transform.localScale = new Vector3(_squareScale, _squareScale, _squareScale);
-                cell.SetImage(squareIndex % 2 == 0); // based on the index (even or odd)
+                cell.SetImage(cellIndex % 2 == 0); // based on the index (even or odd)
                 _gridCells.Add(cell);
-                squareIndex++;
+                cellIndex++;
             }
         }
     }
@@ -106,14 +107,33 @@ public class Grid : MonoBehaviour
 
     private void OnShapeDragEnded()
     {
+        var squareIndexes = new List<int>();
+
         foreach (var cell in _gridCells)
         {
-            if (cell.IsHovered())
+            if (cell.Selected && !cell.CellOccupied)
             {
-                cell.ActivateSquare();
+                squareIndexes.Add(cell.CellIndex);
+                cell.Selected = false;
             }
         }
 
-        _shapeStorage.GetCurrentSelectedShape().DeactivateShape();
+        var currentSelectedShape = _shapeStorage.GetCurrentSelectedShape();
+        if (!currentSelectedShape)
+            return;
+        
+        if (currentSelectedShape.TotalActiveSquares == squareIndexes.Count)
+        {
+            foreach (var squareindex in squareIndexes)
+            {
+                _gridCells[squareindex].PlaceSquare();
+            }
+
+            currentSelectedShape.DeactivateShape();
+        }
+        else
+        {
+            GameEvents.ShapeDragFailed?.Invoke();
+        }
     }
 }
