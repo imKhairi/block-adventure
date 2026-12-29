@@ -30,6 +30,46 @@ public class LineIndicator : MonoBehaviour
         {60,61,62, 69,70,71, 78,79,80 }
     };
 
+    [HideInInspector]
+    public int[] ColumnIndexes = new int[9] { 0, 1, 2, 3, 4, 5, 6, 7, 8 };
+
+    public int[] GetVerticalLineIndexes(int cellIndex)
+    {
+        int[] line = new int[9];
+
+        var cellPositionCol = GetCellPosition(cellIndex).Item2;
+
+        for (int i = 0; i < 9; i++)
+        {
+            line[i] = LineData[i, cellPositionCol];
+        }
+
+        return line;
+    }
+
+    /// <summary>
+    /// Returns the row and column index of the cell.
+    /// </summary>
+    private (int, int) GetCellPosition(int cellIndex)
+    {
+        int posRow = -1;
+        int posCol = -1;
+
+        for (int row = 0; row < 9; row++)
+        {
+            for (int col = 0; col < 9; col++)
+            {
+                if (LineData[row, col] == cellIndex)
+                {
+                    posRow = row;
+                    posCol = col;
+                }
+            }
+        }
+
+        return (posRow, posCol);
+    }
+
     public int GetGridSquareIndex(int cellIndex)
     {
         for (int row = 0; row < 9; row++)

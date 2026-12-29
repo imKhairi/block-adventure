@@ -36,7 +36,7 @@ public class GridCell : MonoBehaviour
     {
         if (!_cellOccupied)
         {
-            Selected = true;
+            _selected = true;
             _hoverImage.gameObject.SetActive(true);
         }
         else if (collision.TryGetComponent(out ShapeSquare shapeSquare))
@@ -47,7 +47,7 @@ public class GridCell : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D other)
     {
-        Selected = true;
+        _selected = true;
 
         if (!_cellOccupied)
         {
@@ -63,7 +63,7 @@ public class GridCell : MonoBehaviour
     {
         if (!_cellOccupied)
         {
-            Selected = false;
+            _selected = false;
             _hoverImage.gameObject.SetActive(false);
         }
         else if (collision.TryGetComponent(out ShapeSquare shapeSquare))
@@ -89,6 +89,17 @@ public class GridCell : MonoBehaviour
         _activeImage.gameObject.SetActive(true);
         _selected = true;
         _cellOccupied = true;
+    }
+
+    public void DeactivateSquare()
+    {
+        _activeImage.gameObject.SetActive(false);
+    }
+
+    public void ClearOccupied()
+    {
+        _selected = false;
+        _cellOccupied = false;
     }
 
     public void SetImage(bool setFirstImage)

@@ -106,6 +106,88 @@ public class Grid : MonoBehaviour
         }
     }
 
+    private void CheckIfAnyLineIsCompleted()
+    {
+        List<int[]> lines = new();
+
+        // Columns
+        foreach (var column in _lineIndicator.ColumnIndexes)
+        {
+            lines.Add(_lineIndicator.GetVerticalLineIndexes(column));
+        }
+
+        // Rows
+        for (int row = 0; row < 9; row++)
+        {
+            List<int> data = new(9);
+            for (int i = 0; i < 9; i++)
+            {
+                data.Add(_lineIndicator.LineData[row, i]);
+            }
+
+            lines.Add(data.ToArray());
+        }
+
+        var completedLines = CheckIfSquaresAreCompleted(lines);
+
+        if (completedLines > 2)
+        {
+            // TODO: Play bonus animation.
+        }
+
+        // TODO: Add scores
+    }
+    
+    private int CheckIfSquaresAreCompleted(List<int[]> data)
+    {
+        List<int[]> completedLines = new();
+
+        var linesCompleted = 0;
+
+        foreach (var line in data)
+        {
+            var lineCompleted = true;
+            foreach (var squareIndex in line)
+            {
+                var comp = _gridCells[squareIndex];
+                if (!comp.CellOccupied)
+                {
+                    lineCompleted = false;
+                }
+            }
+
+            if (lineCompleted)
+            {
+                completedLines.Add(line);
+            }
+        }
+
+        foreach (var line in completedLines)
+        {
+            var completed = false;
+
+            foreach (var cellIndex in line)
+            {
+                var comp = _gridCells[cellIndex];
+                comp.DeactivateSquare();
+                completed = true;
+            }
+
+            foreach (var cellIndex in line)
+            {
+                var comp = _gridCells[cellIndex];
+                comp.ClearOccupied();
+            }
+
+            if (completed)
+            {
+                linesCompleted++;
+            }
+        }
+
+        return linesCompleted;
+    }
+
     private void OnShapeDragEnded()
     {
         var squareIndexes = new List<int>();
@@ -116,12 +198,13 @@ public class Grid : MonoBehaviour
             {
                 squareIndexes.Add(cell.CellIndex);
                 cell.Selected = false;
+                // cell.ActivateSquare();
             }
         }
 
         var currentSelectedShape = _shapeStorage.GetCurrentSelectedShape();
         if (!currentSelectedShape)
-            return;
+            return; // there is no selected shape
         
         if (currentSelectedShape.TotalActiveSquares == squareIndexes.Count)
         {
@@ -147,6 +230,8 @@ public class Grid : MonoBehaviour
             {
                 GameEvents.SetShapeInactive?.Invoke();
             }
+
+            CheckIfAnyLineIsCompleted();
         }
         else
         {
