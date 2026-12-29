@@ -26,7 +26,7 @@ RectTransform:
   m_GameObject: {fileID: 3748751002404546643}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
+  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -49,6 +49,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shape
   _squareImagePrefab: {fileID: 7588215622767351025, guid: 0b243b77c75950349b0c1b63c333208a, type: 3}
-  _shapeSelectedScale: {x: 0.9, y: 0.9, z: 0.9}
+  _shapeSelectedScale: {x: 0.8, y: 0.8, z: 0.8}
   _dragOffset: {x: 0, y: 150}
   CurrentShapeData: {fileID: 0}
