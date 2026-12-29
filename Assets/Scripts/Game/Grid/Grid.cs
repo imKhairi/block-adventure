@@ -15,6 +15,7 @@ public class Grid : MonoBehaviour
     [SerializeField] private float _squareScale = .9f;
     [SerializeField] private float _everySquareOffset = .5f;
     [SerializeField, Required] private SquareTextureData _squareTextureData;
+    [SerializeField, Required] private RequestNewShapeButton _requestNewShapeButton;
 
     private Vector2 _offset;
     private List<GridCell> _gridCells = new();
@@ -25,12 +26,14 @@ public class Grid : MonoBehaviour
     {
         GameEvents.ShapeDragEnded += OnShapeDragEnded;
         GameEvents.UpdateSquareColor += OnUpdateSquareColor;
+        GameEvents.CheckIfPlayerLost += CheckIfPlayerLost;
     }
 
     private void OnDisable()
     {
         GameEvents.ShapeDragEnded -= OnShapeDragEnded;
         GameEvents.UpdateSquareColor -= OnUpdateSquareColor;
+        GameEvents.CheckIfPlayerLost -= CheckIfPlayerLost;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -158,8 +161,7 @@ public class Grid : MonoBehaviour
         var totalScores = 10 * completedLines;
         var bonusScores = ShouldPlayColorBonusAnimation();
         GameEvents.AddScores?.Invoke(totalScores + bonusScores);
-
-        CheckIfPlayerLost();
+        GameEvents.CheckIfPlayerLost?.Invoke();
     }
 
 
@@ -249,8 +251,11 @@ public class Grid : MonoBehaviour
     // BUG: Sometimes the game over is triggered even when there are valid shapes?
     private void CheckIfPlayerLost()
     {
-        var validShapes = 0;
+        // If the player has any requests left, they can request new shapes, so we don't check for game over yet.
+        if (_requestNewShapeButton.CurrentNumberOfRequests > 0)
+            return;
 
+        var validShapes = 0;
         for (int i = 0; i < _shapeStorage.ShapeList.Count; i++)
         {
             var isShapeActive = _shapeStorage.ShapeList[i].IsAnyOfSquareActive();
@@ -420,7 +425,7 @@ public class Grid : MonoBehaviour
 
             if (shapeLeft == 0)
             {
-                GameEvents.NewShapesRequested?.Invoke();
+                GameEvents.RequestNewShapes?.Invoke();
             }
             else
             {

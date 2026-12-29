@@ -10,12 +10,12 @@ public class ShapeStorage : MonoBehaviour
 
     private void OnEnable()
     {
-        GameEvents.NewShapesRequested += NewShapesRequested;
+        GameEvents.RequestNewShapes += NewShapesRequested;
     }
 
     private void OnDisable()
     {
-        GameEvents.NewShapesRequested -= NewShapesRequested;
+        GameEvents.RequestNewShapes -= NewShapesRequested;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

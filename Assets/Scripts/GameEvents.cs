@@ -12,7 +12,8 @@ public static class GameEvents
 
     public static Action ShapeDragEnded;
     public static Action ShapeDragFailed;
-    public static Action NewShapesRequested;
+    public static Action RequestNewShapes;
+    public static Action CheckIfPlayerLost;
     public static Action SetShapeInactive;
 
     /// <summary>
