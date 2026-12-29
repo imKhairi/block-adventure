@@ -15,6 +15,8 @@ public class Scores : MonoBehaviour
     [SerializeField, Required] private TMP_Text _scoreLabel;
     [SerializeField, Required] private SquareTextureData _squareTextureData;
 
+    public int CurrentScore => _currentScore;
+
     private int _currentScore;
     private bool _newBestScore; // TODO: Use this for gameover
     private BestScoreData _bestScore = new();
@@ -25,8 +27,16 @@ public class Scores : MonoBehaviour
     {
         if (BinaryDataStream.Exist(_bestScoreFileName))
         {
-            StartCoroutine(LoadDataFile());
+            _bestScore = BinaryDataStream.Read<BestScoreData>(_bestScoreFileName);
+            Debug.Log($"Best score loaded: {_bestScore.Score}");
         }
+        else
+        {
+            _bestScore.Score = 0;
+            Debug.Log("No best score file found. Starting with a score of 0.");
+        }
+
+        GameEvents.UpdateBestScoreBar?.Invoke(_currentScore, _bestScore.Score);
     }
 
     private void OnEnable()
@@ -48,15 +58,6 @@ public class Scores : MonoBehaviour
         _newBestScore = false;
         _squareTextureData.SetStartColor();
         UpdateScoreLabel();
-    }
-
-    private IEnumerator LoadDataFile()
-    {
-        _bestScore = BinaryDataStream.Read<BestScoreData>(_bestScoreFileName);
-        yield return new WaitForEndOfFrame();
-
-        GameEvents.UpdateBestScoreBar?.Invoke(_currentScore, _bestScore.Score);
-        Debug.Log($"Best score loaded: {_bestScore.Score}");
     }
 
     private void AddScore(int score)

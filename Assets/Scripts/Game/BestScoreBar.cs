@@ -22,6 +22,6 @@ public class BestScoreBar : MonoBehaviour
     {
         float percentage = (float)currentScore / bestScore;
         _fillImage.fillAmount = Mathf.Clamp01(percentage);
-        _bestScoreLabel.text = $"{bestScore}";
+        _bestScoreLabel.text = bestScore.ToString();
     }
 }
