@@ -1024,6 +1024,7 @@ GameObject:
   - component: {fileID: 416137212}
   - component: {fileID: 416137211}
   - component: {fileID: 416137214}
+  - component: {fileID: 416137215}
   m_Layer: 5
   m_Name: ExitButton
   m_TagString: Untagged
@@ -1158,6 +1159,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScaleOnPress
   _target: {fileID: 416137210}
   _scaleMultiplier: 0.9
+--- !u!114 &416137215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 416137209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe25fb6e4cb548544ba53d943c2b8903, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaySFXOnClick
+  _button: {fileID: 416137211}
+  _audioSource: {fileID: 1418846375}
+  _requiresButtonInteractable: 1
 --- !u!1 &436891050
 GameObject:
   m_ObjectHideFlags: 0
@@ -1171,6 +1187,7 @@ GameObject:
   - component: {fileID: 436891053}
   - component: {fileID: 436891052}
   - component: {fileID: 436891055}
+  - component: {fileID: 436891056}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -1305,6 +1322,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScaleOnPress
   _target: {fileID: 436891051}
   _scaleMultiplier: 0.6
+--- !u!114 &436891056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436891050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe25fb6e4cb548544ba53d943c2b8903, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaySFXOnClick
+  _button: {fileID: 436891052}
+  _audioSource: {fileID: 1418846375}
+  _requiresButtonInteractable: 1
 --- !u!1001 &447509752
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3434,6 +3466,7 @@ GameObject:
   - component: {fileID: 1189874262}
   - component: {fileID: 1189874261}
   - component: {fileID: 1189874264}
+  - component: {fileID: 1189874265}
   m_Layer: 5
   m_Name: TryAgainButton
   m_TagString: Untagged
@@ -3568,6 +3601,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScaleOnPress
   _target: {fileID: 1189874260}
   _scaleMultiplier: 0.9
+--- !u!114 &1189874265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1189874259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe25fb6e4cb548544ba53d943c2b8903, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaySFXOnClick
+  _button: {fileID: 1189874261}
+  _audioSource: {fileID: 1418846375}
+  _requiresButtonInteractable: 1
 --- !u!224 &1219041505 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3993752098229298544, guid: ffd84f5577bbb094f8b01dea29f34fd6, type: 3}
@@ -3938,6 +3986,68 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 048194ef1a5c5c14096f360e8c6e7936, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bonus
+--- !u!1001 &1418846374
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.51918
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.41797
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4819375003307179629, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_Name
+      value: SFXButtonClick
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+--- !u!82 &1418846375 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 4695905982204483678, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+  m_PrefabInstance: {fileID: 1418846374}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1508762197
 GameObject:
   m_ObjectHideFlags: 0
@@ -4677,6 +4787,7 @@ GameObject:
   - component: {fileID: 1733229829}
   - component: {fileID: 1733229830}
   - component: {fileID: 1733229831}
+  - component: {fileID: 1733229832}
   m_Layer: 5
   m_Name: RequestNewShapeButton
   m_TagString: Untagged
@@ -4815,6 +4926,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScaleOnPress
   _target: {fileID: 1733229826}
   _scaleMultiplier: 0.9
+--- !u!114 &1733229832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1733229825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe25fb6e4cb548544ba53d943c2b8903, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaySFXOnClick
+  _button: {fileID: 1733229830}
+  _audioSource: {fileID: 1418846375}
+  _requiresButtonInteractable: 1
 --- !u!1 &1852787374
 GameObject:
   m_ObjectHideFlags: 0
@@ -6056,6 +6182,7 @@ SceneRoots:
   - {fileID: 908203214}
   - {fileID: 1313698237}
   - {fileID: 1508762199}
+  - {fileID: 1418846374}
   - {fileID: 1653278982}
   - {fileID: 1868350568}
   - {fileID: 2071155566}

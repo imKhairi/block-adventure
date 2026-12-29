@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5066568315318477355}
   - component: {fileID: 1843736121412475033}
   - component: {fileID: 5695483997856104355}
+  - component: {fileID: 4377895168897707624}
   m_Layer: 5
   m_Name: MusicToggle
   m_TagString: Untagged
@@ -32,7 +33,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 5798834954744440402}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -152,3 +154,85 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScaleOnPress
   _target: {fileID: 4187415705461727703}
   _scaleMultiplier: 0.8
+--- !u!114 &4377895168897707624
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4013370889912877819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe25fb6e4cb548544ba53d943c2b8903, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlaySFXOnClick
+  _button: {fileID: 5066568315318477355}
+  _audioSource: {fileID: 627137666964617688}
+  _requiresButtonInteractable: 1
+--- !u!1001 &5305029250370199942
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4187415705461727703}
+    m_Modifications:
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4819375003307179629, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+      propertyPath: m_Name
+      value: SFXButtonClick
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+--- !u!82 &627137666964617688 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 4695905982204483678, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+  m_PrefabInstance: {fileID: 5305029250370199942}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5798834954744440402 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1866361975365584852, guid: 97398b35e3ba70e4abdc1d39880e16f1, type: 3}
+  m_PrefabInstance: {fileID: 5305029250370199942}
+  m_PrefabAsset: {fileID: 0}
