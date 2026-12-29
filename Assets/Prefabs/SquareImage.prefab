@@ -85,8 +85,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1770625939856015980}
   - component: {fileID: 2372127707409435876}
-  - component: {fileID: 9090860561647710856}
   - component: {fileID: 1468865289926310966}
+  - component: {fileID: 8052864258253272983}
+  - component: {fileID: 9090860561647710856}
   - component: {fileID: 4267257918863643747}
   - component: {fileID: 8729585734664319008}
   m_Layer: 5
@@ -124,6 +125,36 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7588215622767351025}
   m_CullTransparentMesh: 1
+--- !u!114 &1468865289926310966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7588215622767351025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5282d8b4ec287e48a8758865e784844, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShapeSquare
+  _rectTransform: {fileID: 1770625939856015980}
+  _collider: {fileID: 8729585734664319008}
+  _occupiedImage: {fileID: 674573656155620977}
+--- !u!114 &8052864258253272983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7588215622767351025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 604c24346c24388419712a27d4e39031, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ActiveSquareImageSelector
+  _image: {fileID: 9090860561647710856}
+  _squareTextureData: {fileID: 11400000, guid: 0c9d3e1328c22f043abcd775f5d99f8b, type: 2}
+  _updateImageOnReachedThreshold: 1
 --- !u!114 &9090860561647710856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -154,21 +185,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &1468865289926310966
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7588215622767351025}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5282d8b4ec287e48a8758865e784844, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShapeSquare
-  _rectTransform: {fileID: 1770625939856015980}
-  _collider: {fileID: 8729585734664319008}
-  _occupiedImage: {fileID: 674573656155620977}
 --- !u!50 &4267257918863643747
 Rigidbody2D:
   serializedVersion: 5

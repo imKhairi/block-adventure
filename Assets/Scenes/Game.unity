@@ -1625,6 +1625,7 @@ MonoBehaviour:
   _startPosition: {x: -435, y: 420}
   _squareScale: 0.9
   _everySquareOffset: 0.5
+  _squareTextureData: {fileID: 11400000, guid: 0c9d3e1328c22f043abcd775f5d99f8b, type: 2}
 --- !u!114 &1104148337
 MonoBehaviour:
   m_ObjectHideFlags: 0

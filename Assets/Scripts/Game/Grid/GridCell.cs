@@ -19,6 +19,7 @@ public class GridCell : MonoBehaviour
     private bool _selected;
     private int _cellIndex;
     private bool _cellOccupied;
+    private Config.SquareColor _currentSquareColor = Config.SquareColor.Unset;
 
     private void Reset()
     {
@@ -72,14 +73,20 @@ public class GridCell : MonoBehaviour
         }
     }
 
+    public Config.SquareColor GetCurrentColor()
+    {
+        return _currentSquareColor;
+    }
+
     // TODO: Remove this temporary method
     public bool IsHovered()
     {
         return _hoverImage.gameObject.activeSelf;
     }
 
-    public void PlaceSquare()
+    public void PlaceSquare(Config.SquareColor color)
     {
+        _currentSquareColor = color;
         ActivateSquare();
     }
 
@@ -93,11 +100,13 @@ public class GridCell : MonoBehaviour
 
     public void DeactivateSquare()
     {
+        _currentSquareColor = Config.SquareColor.Unset;
         _activeImage.gameObject.SetActive(false);
     }
 
     public void ClearOccupied()
     {
+        _currentSquareColor = Config.SquareColor.Unset;
         _selected = false;
         _cellOccupied = false;
     }

@@ -13,13 +13,15 @@ public class SquareTextureData : ScriptableObject
         public Config.SquareColor SquareColor;
     }
 
-    [SerializeField] private int _thresholdVal = 10;
+    [SerializeField] private int _currentThresholdVal = 10;
     [SerializeField] private List<TextureData> _activeSquareTextures;
     [SerializeField] private Config.SquareColor _currentColor;
 
-    public int ThresholdVal => _thresholdVal;
+    public int ThresholdVal => _currentThresholdVal;
+    public List<TextureData> ActiveSquareTextures => _activeSquareTextures;
+    public Config.SquareColor CurrentColor => _currentColor;
 
-    private const int StartThresholdVal = 100;
+    private const int StartThresholdVal = 10;
 
     private Config.SquareColor _nextColor;
 
@@ -58,12 +60,12 @@ public class SquareTextureData : ScriptableObject
         else
             _nextColor = _activeSquareTextures[currentColorIndex + 1].SquareColor;
         
-        _thresholdVal = StartThresholdVal + currentScore;
+        _currentThresholdVal = StartThresholdVal + currentScore;
     }
 
     public void SetStartColor()
     {
-        _thresholdVal = StartThresholdVal;
+        _currentThresholdVal = StartThresholdVal;
         _currentColor = _activeSquareTextures[0].SquareColor;
         _nextColor = _activeSquareTextures[1].SquareColor;
     }

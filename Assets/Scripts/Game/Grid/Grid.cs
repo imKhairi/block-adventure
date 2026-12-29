@@ -14,24 +14,29 @@ public class Grid : MonoBehaviour
     [SerializeField] private Vector2 _startPosition = new(-435f, 442f);
     [SerializeField] private float _squareScale = .9f;
     [SerializeField] private float _everySquareOffset = .5f;
+    [SerializeField, Required] private SquareTextureData _squareTextureData;
 
     private Vector2 _offset;
     private List<GridCell> _gridCells = new();
+    private Config.SquareColor _currentActiveSquareColor = Config.SquareColor.Unset;
 
     private void OnEnable()
     {
         GameEvents.ShapeDragEnded += OnShapeDragEnded;
+        GameEvents.UpdateSquareColor += OnUpdateSquareColor;
     }
 
     private void OnDisable()
     {
         GameEvents.ShapeDragEnded -= OnShapeDragEnded;
+        GameEvents.UpdateSquareColor -= OnUpdateSquareColor;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
         CreateGrid();
+        _currentActiveSquareColor = _squareTextureData.ActiveSquareTextures[0].SquareColor;
     }
 
     private void CreateGrid()
@@ -343,7 +348,7 @@ public class Grid : MonoBehaviour
         {
             foreach (var squareindex in squareIndexes)
             {
-                _gridCells[squareindex].PlaceSquare();
+                _gridCells[squareindex].PlaceSquare(_currentActiveSquareColor);
             }
 
             var shapeLeft = 0;
@@ -370,5 +375,10 @@ public class Grid : MonoBehaviour
         {
             GameEvents.ShapeDragFailed?.Invoke();
         }
+    }
+
+    private void OnUpdateSquareColor(Config.SquareColor color)
+    {
+        _currentActiveSquareColor = color;
     }
 }

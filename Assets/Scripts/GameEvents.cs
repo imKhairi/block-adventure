@@ -14,6 +14,7 @@ public static class GameEvents
     /// The first int parameter is the current score, and the second int parameter is the best score.
     /// </summary>
     public static Action<int, int> UpdateBestScoreBar;
+    public static Action<Config.SquareColor> UpdateSquareColor;
 
     public static Action ShapeDragEnded;
     public static Action ShapeDragFailed;
