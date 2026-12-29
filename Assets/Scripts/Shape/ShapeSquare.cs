@@ -31,4 +31,9 @@ public class ShapeSquare : MonoBehaviour
         _collider.enabled = false;
         gameObject.SetActive(false);
     }
+
+    public void SetOccupied(bool occupied)
+    {
+        _occupiedImage.gameObject.SetActive(occupied);
+    }
 }

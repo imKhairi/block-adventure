@@ -39,6 +39,10 @@ public class GridCell : MonoBehaviour
             Selected = true;
             _hoverImage.gameObject.SetActive(true);
         }
+        else if (collision.TryGetComponent(out ShapeSquare shapeSquare))
+        {
+            shapeSquare.SetOccupied(true);
+        }
     }
 
     private void OnTriggerStay2D(Collider2D other)
@@ -49,6 +53,10 @@ public class GridCell : MonoBehaviour
         {
             _hoverImage.gameObject.SetActive(true);
         }
+        else if (other.TryGetComponent(out ShapeSquare shapeSquare))
+        {
+            shapeSquare.SetOccupied(true);
+        }
     }
 
     private void OnTriggerExit2D(Collider2D collision)
@@ -57,6 +65,10 @@ public class GridCell : MonoBehaviour
         {
             Selected = false;
             _hoverImage.gameObject.SetActive(false);
+        }
+        else if (collision.TryGetComponent(out ShapeSquare shapeSquare))
+        {
+            shapeSquare.SetOccupied(false);
         }
     }
 
