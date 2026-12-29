@@ -810,7 +810,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3661127254784894953, guid: f42069ddd66b12148ae6d67a5351cc6a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -70.6
+      value: -70.600006
       objectReference: {fileID: 0}
     - target: {fileID: 3661127254784894953, guid: f42069ddd66b12148ae6d67a5351cc6a, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -1155,6 +1155,7 @@ GameObject:
   - component: {fileID: 436891054}
   - component: {fileID: 436891053}
   - component: {fileID: 436891052}
+  - component: {fileID: 436891055}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -1275,6 +1276,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 436891050}
   m_CullTransparentMesh: 1
+--- !u!114 &436891055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436891050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4715ae120580ba47b8a29f9e2586b46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScaleOnPress
+  _target: {fileID: 436891051}
+  _scaleMultiplier: 0.6
 --- !u!1001 &447509752
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4337,6 +4352,7 @@ GameObject:
   - component: {fileID: 1733229827}
   - component: {fileID: 1733229829}
   - component: {fileID: 1733229830}
+  - component: {fileID: 1733229831}
   m_Layer: 5
   m_Name: RequestNewShapeButton
   m_TagString: Untagged
@@ -4461,6 +4477,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1733229831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1733229825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4715ae120580ba47b8a29f9e2586b46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScaleOnPress
+  _target: {fileID: 1733229826}
+  _scaleMultiplier: 0.9
 --- !u!1 &1852787374
 GameObject:
   m_ObjectHideFlags: 0

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 949559566603875846}
   - component: {fileID: 2056315992513263970}
   - component: {fileID: 8530563550094176726}
+  - component: {fileID: 4950613702276241111}
   m_Layer: 5
   m_Name: SFXToggle
   m_TagString: Untagged
@@ -137,3 +138,17 @@ MonoBehaviour:
   _button: {fileID: 2056315992513263970}
   _buttonImage: {fileID: 949559566603875846}
   _audioPropertyName: SFXVolume
+--- !u!114 &4950613702276241111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2350885358458518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4715ae120580ba47b8a29f9e2586b46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScaleOnPress
+  _target: {fileID: 3661127254784894953}
+  _scaleMultiplier: 0.8

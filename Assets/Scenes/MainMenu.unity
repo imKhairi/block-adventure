@@ -1660,6 +1660,7 @@ GameObject:
   - component: {fileID: 1953952575}
   - component: {fileID: 1953952574}
   - component: {fileID: 1953952573}
+  - component: {fileID: 1953952576}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -1768,6 +1769,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1953952571}
   m_CullTransparentMesh: 1
+--- !u!114 &1953952576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1953952571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4715ae120580ba47b8a29f9e2586b46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScaleOnPress
+  _target: {fileID: 1953952572}
+  _scaleMultiplier: 0.9
 --- !u!1 &2132008414
 GameObject:
   m_ObjectHideFlags: 0

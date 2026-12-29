@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4177942190191175736}
   - component: {fileID: 5066568315318477355}
   - component: {fileID: 1843736121412475033}
+  - component: {fileID: 5695483997856104355}
   m_Layer: 5
   m_Name: MusicToggle
   m_TagString: Untagged
@@ -137,3 +138,17 @@ MonoBehaviour:
   _button: {fileID: 5066568315318477355}
   _buttonImage: {fileID: 4177942190191175736}
   _audioPropertyName: MusicVolume
+--- !u!114 &5695483997856104355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4013370889912877819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4715ae120580ba47b8a29f9e2586b46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScaleOnPress
+  _target: {fileID: 4187415705461727703}
+  _scaleMultiplier: 0.8
