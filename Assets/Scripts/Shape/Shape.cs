@@ -1,14 +1,31 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
-public class Shape : MonoBehaviour
+[RequireComponent(typeof(RectTransform))]
+public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
+    IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerDownHandler
 {
     [SerializeField] private GameObject _squareImagePrefab;
+    [SerializeField] private Vector3 _shapeSelectedScale = Vector3.one;
+    [SerializeField] private Vector2 _dragOffset = new (0, 150f);
 
     [HideInInspector]
     public ShapeData CurrentShapeData;
 
     private List<GameObject> _currentShape = new();
+    private RectTransform _rectTransform;
+    private Vector3 _shapeDefaultScale;
+    private bool _shapeDraggable;
+    private Canvas _canvas;
+
+    private void Awake()
+    {
+        _rectTransform = GetComponent<RectTransform>();
+        _shapeDefaultScale = _rectTransform.localScale;
+        _canvas = GetComponentInParent<Canvas>();
+        _shapeDraggable = true;
+    }
 
     public void RequestNewShape(ShapeData shapeData)
     {
@@ -177,5 +194,43 @@ public class Shape : MonoBehaviour
         }
 
         return count;
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+    }
+
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        _rectTransform.localScale = _shapeSelectedScale;
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        _rectTransform.anchorMin = Vector2.zero;
+        _rectTransform.anchorMax = Vector2.zero;
+        _rectTransform.pivot = Vector2.zero;
+
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvas.transform as RectTransform,
+            eventData.position, Camera.main, out var pos);
+
+        _rectTransform.localPosition = pos + _dragOffset;
+
+        // Make it centered on the horizontal axis
+        _rectTransform.localPosition -= Vector3.right * (_rectTransform.rect.width / 2);
+    }
+
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        _rectTransform.localScale = _shapeDefaultScale;
+    }
+
+    public void OnPointerDown(PointerEventData eventData)
+    {
+        
     }
 }
