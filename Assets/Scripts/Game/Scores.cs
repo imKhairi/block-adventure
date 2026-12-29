@@ -13,6 +13,7 @@ public class BestScoreData
 public class Scores : MonoBehaviour
 {
     [SerializeField, Required] private TMP_Text _scoreLabel;
+    [SerializeField, Required] private SquareTextureData _squareTextureData;
 
     private int _currentScore;
     private bool _newBestScore; // TODO: Use this for gameover
@@ -45,7 +46,7 @@ public class Scores : MonoBehaviour
     {
         _currentScore = 0;
         _newBestScore = false;
-
+        _squareTextureData.SetStartColor();
         UpdateScoreLabel();
     }
 
@@ -68,6 +69,7 @@ public class Scores : MonoBehaviour
             SaveBestScore(true);
         }
 
+        UpdateSquareColor();
         GameEvents.UpdateBestScoreBar?.Invoke(_currentScore, _bestScore.Score);
         UpdateScoreLabel();
     }
@@ -80,6 +82,14 @@ public class Scores : MonoBehaviour
     private void UpdateScoreLabel()
     {
         _scoreLabel.text = _currentScore.ToString();
+    }
+
+    private void UpdateSquareColor()
+    {
+        if (_currentScore >= _squareTextureData.ThresholdVal)
+        {
+            _squareTextureData.UpdateColors(_currentScore);
+        }
     }
 
     private void OnScoresAdded(int score)
