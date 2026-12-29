@@ -19,6 +19,7 @@ public class Grid : MonoBehaviour
     private Vector2 _offset;
     private List<GridCell> _gridCells = new();
     private Config.SquareColor _currentActiveSquareColor = Config.SquareColor.Unset;
+    private List<Config.SquareColor> _colorsInTheGrid = new();
 
     private void OnEnable()
     {
@@ -145,17 +146,54 @@ public class Grid : MonoBehaviour
             lines.Add(data.ToArray());
         }
 
-        var completedLines = CheckIfSquaresAreCompleted(lines);
+        // This function needs to be called before CheckIfSquaresAreCompleted
+        _colorsInTheGrid = GetAllColorsInTheGrid();
 
+        var completedLines = CheckIfSquaresAreCompleted(lines);
         if (completedLines >= 2)
         {
             GameEvents.ShowCongratsWritings?.Invoke();
         }
 
         var totalScores = 10 * completedLines;
-        GameEvents.AddScores?.Invoke(totalScores);
+        var bonusScores = ShouldPlayColorBonusAnimation();
+        GameEvents.AddScores?.Invoke(totalScores + bonusScores);
 
         CheckIfPlayerLost();
+    }
+
+
+    /// <summary>
+    /// Returns the points scored from the bonus animation.
+    /// 0 = no bonus points, 50 = 50 bonus points.
+    /// </summary>
+    private int ShouldPlayColorBonusAnimation()
+    {
+        var colorsInTheGridAfterLineRemoved = GetAllColorsInTheGrid();
+        var colorToPlayBonusFor = Config.SquareColor.Unset;
+
+        foreach (var squareColor in _colorsInTheGrid)
+        {
+            if (!colorsInTheGridAfterLineRemoved.Contains(squareColor))
+            {
+                colorToPlayBonusFor = squareColor;
+            }
+        }
+
+        if (colorToPlayBonusFor == Config.SquareColor.Unset)
+        {
+            Debug.Log("Cnnot find color for bonus");
+            return 0;
+        }
+
+        // Should never play bonus for the current color.
+        if (colorToPlayBonusFor == _currentActiveSquareColor)
+        {
+            return 0;
+        }
+
+        GameEvents.ShowBonusScreen?.Invoke(colorToPlayBonusFor);
+        return 50;
     }
     
     private int CheckIfSquaresAreCompleted(List<int[]> data)
@@ -325,6 +363,25 @@ public class Grid : MonoBehaviour
         }
 
         return squareList;
+    }
+
+    private List<Config.SquareColor> GetAllColorsInTheGrid()
+    {
+        var colors = new List<Config.SquareColor>();
+
+        foreach (var cell in _gridCells)
+        {
+            if (cell.CellOccupied)
+            {
+                var color = cell.GetCurrentColor();
+                if (!colors.Contains(color))
+                {
+                    colors.Add(color);
+                }
+            }
+        }
+
+        return colors;
     }
 
     private void OnShapeDragEnded()

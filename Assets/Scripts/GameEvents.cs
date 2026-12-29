@@ -9,6 +9,12 @@ public static class GameEvents
     /// The bool parameter indicates whether the player reached the best score or not.
     /// </summary>
     public static Action<bool> GameOver;
+
+    public static Action ShapeDragEnded;
+    public static Action ShapeDragFailed;
+    public static Action NewShapesRequested;
+    public static Action SetShapeInactive;
+
     /// <summary>
     /// Invoked when the best score bar needs to be updated.
     /// The first int parameter is the current score, and the second int parameter is the best score.
@@ -16,9 +22,5 @@ public static class GameEvents
     public static Action<int, int> UpdateBestScoreBar;
     public static Action<Config.SquareColor> UpdateSquareColor;
     public static Action ShowCongratsWritings;
-
-    public static Action ShapeDragEnded;
-    public static Action ShapeDragFailed;
-    public static Action NewShapesRequested;
-    public static Action SetShapeInactive;
+    public static Action<Config.SquareColor> ShowBonusScreen;
 }
