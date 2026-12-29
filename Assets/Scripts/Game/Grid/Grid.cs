@@ -128,6 +128,18 @@ public class Grid : MonoBehaviour
             lines.Add(data.ToArray());
         }
 
+        // Big squares
+        for (int square = 0; square < 9; square++)
+        {
+            List<int> data = new(9);
+            for (int i = 0; i < 9; i++)
+            {
+                data.Add(_lineIndicator.SquareData[square, i]);
+            }
+
+            lines.Add(data.ToArray());
+        }
+
         var completedLines = CheckIfSquaresAreCompleted(lines);
 
         if (completedLines > 2)
