@@ -15,6 +15,7 @@ public static class GameEvents
     /// </summary>
     public static Action<int, int> UpdateBestScoreBar;
     public static Action<Config.SquareColor> UpdateSquareColor;
+    public static Action ShowCongratsWritings;
 
     public static Action ShapeDragEnded;
     public static Action ShapeDragFailed;

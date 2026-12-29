@@ -147,9 +147,9 @@ public class Grid : MonoBehaviour
 
         var completedLines = CheckIfSquaresAreCompleted(lines);
 
-        if (completedLines > 2)
+        if (completedLines >= 2)
         {
-            // TODO: Play bonus animation.
+            GameEvents.ShowCongratsWritings?.Invoke();
         }
 
         var totalScores = 10 * completedLines;
@@ -208,6 +208,7 @@ public class Grid : MonoBehaviour
         return linesCompleted;
     }
 
+    // BUG: Sometimes the game over is triggered even when there are valid shapes?
     private void CheckIfPlayerLost()
     {
         var validShapes = 0;
