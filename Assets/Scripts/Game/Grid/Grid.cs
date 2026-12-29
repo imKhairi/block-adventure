@@ -147,7 +147,8 @@ public class Grid : MonoBehaviour
             // TODO: Play bonus animation.
         }
 
-        // TODO: Add scores
+        var totalScores = 10 * completedLines;
+        GameEvents.AddScores?.Invoke(totalScores);
     }
     
     private int CheckIfSquaresAreCompleted(List<int[]> data)
