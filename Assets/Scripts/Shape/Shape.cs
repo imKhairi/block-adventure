@@ -5,16 +5,10 @@ public class Shape : MonoBehaviour
 {
     [SerializeField] private GameObject _squareImagePrefab;
 
-    // [HideInInspector]
+    [HideInInspector]
     public ShapeData CurrentShapeData;
 
     private List<GameObject> _currentShape = new();
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        RequestNewShape(CurrentShapeData);
-    }
 
     public void RequestNewShape(ShapeData shapeData)
     {
