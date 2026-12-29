@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Audio;
 using EditorAttributes;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 public class AudioToggle : MonoBehaviour
 {
@@ -13,7 +14,13 @@ public class AudioToggle : MonoBehaviour
     private const float UnmutedVolume = 0f;
     private const float MutedVolume = -80f;
 
-    private bool _isMuted;
+    private static Dictionary<string, bool> AudioMuteStates = new();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void OnLoad()
+    {
+        AudioMuteStates.Clear();
+    }
 
     private void Reset()
     {
@@ -31,9 +38,27 @@ public class AudioToggle : MonoBehaviour
         _button.onClick.RemoveListener(OnButtonClicked);
     }
 
+    private void Start()
+    {
+        LoadFromDict();
+    }
+
+    private void LoadFromDict()
+    {
+        if (AudioMuteStates.TryGetValue(_audioPropertyName, out bool isMuted))
+        {
+            SetMuted(isMuted);
+        }
+        else
+        {
+            SetMuted(false);
+        }
+    }
+
     private void SetMuted(bool isMuted)
     {
-        _isMuted = isMuted;
+        // _isMuted = isMuted;
+        AudioMuteStates[_audioPropertyName] = isMuted;
         float volume = isMuted ? MutedVolume : UnmutedVolume;
         _audioMixer.SetFloat(_audioPropertyName, volume);
 
@@ -44,6 +69,6 @@ public class AudioToggle : MonoBehaviour
 
     private void OnButtonClicked()
     {
-        SetMuted(!_isMuted);
+        SetMuted(!AudioMuteStates.GetValueOrDefault(_audioPropertyName, false));
     }
 }
