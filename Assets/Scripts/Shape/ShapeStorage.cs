@@ -4,7 +4,7 @@ using UnityEngine;
 public class ShapeStorage : MonoBehaviour
 {
     [SerializeField] private List<ShapeData> _shapesData;
-    [SerializeField] private List<Shape> _shapeList;
+    [SerializeField] private List<Shape> _shapeList; // current available shape (3)
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -14,5 +14,19 @@ public class ShapeStorage : MonoBehaviour
             var shapeIndex = Random.Range(0, _shapesData.Count);
             shape.CreateShape(_shapesData[shapeIndex]);
         }
+    }
+
+    public Shape GetCurrentSelectedShape()
+    {
+        foreach (var shape in _shapeList)
+        {
+            if (!shape.IsOnStartPosition() && shape.IsAnyOfSquareActive())
+            {
+                return shape;
+            }
+        }
+
+        Debug.LogError("No shape is selected.");
+        return null;
     }
 }

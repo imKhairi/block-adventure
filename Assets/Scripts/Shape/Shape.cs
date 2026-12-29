@@ -1,23 +1,26 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using EditorAttributes;
 
 [RequireComponent(typeof(RectTransform))]
 public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
     IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerDownHandler
 {
-    [SerializeField] private GameObject _squareImagePrefab;
+    [SerializeField, Required] private ShapeSquare _squarePrefab;
     [SerializeField] private Vector3 _shapeSelectedScale = Vector3.one;
     [SerializeField] private Vector2 _dragOffset = new (0, 150f);
 
     [HideInInspector]
     public ShapeData CurrentShapeData;
 
-    private List<GameObject> _currentShape = new();
+    private List<ShapeSquare> _currentSquares = new();
     private RectTransform _rectTransform;
     private Vector3 _shapeDefaultScale;
     private bool _shapeDraggable;
     private Canvas _canvas;
+    private Vector3 _spawnLocalPosition;
+    private bool _shapeActive;
 
     private void Awake()
     {
@@ -25,11 +28,54 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
         _shapeDefaultScale = _rectTransform.localScale;
         _canvas = GetComponentInParent<Canvas>();
         _shapeDraggable = true;
+        _spawnLocalPosition = _rectTransform.localPosition;
+        _shapeActive = true;
+    }
+
+    public bool IsOnStartPosition()
+        => (_spawnLocalPosition - _rectTransform.localPosition).sqrMagnitude < 0.01f;
+    
+    public bool IsAnyOfSquareActive()
+    {
+        foreach (var square in _currentSquares)
+        {
+            if (square.gameObject.activeSelf)
+                return true;
+        }
+
+        return false;
+    }
+
+    public void ActivateShape()
+    {
+        if (!_shapeActive)
+        {
+            foreach (var square in _currentSquares)
+            {
+                square.ActivateSquare();
+            }
+        }
+
+        _shapeActive = true;
+    }
+
+    public void DeactivateShape()
+    {
+        if (_shapeActive)
+        {
+            foreach (var square in _currentSquares)
+            {
+                square.DeactivateSquare();
+            }
+        }
+
+        _shapeActive = false;
     }
 
     public void RequestNewShape(ShapeData shapeData)
     {
         CreateShape(shapeData);
+        _rectTransform.localPosition = _spawnLocalPosition;
     }
 
     public void CreateShape(ShapeData shapeData)
@@ -37,19 +83,19 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
         CurrentShapeData = shapeData;
         var totalSquareNumber = GetNumberOfSquares(shapeData);
 
-        while (_currentShape.Count <= totalSquareNumber)
+        while (_currentSquares.Count <= totalSquareNumber)
         {
-            var obj = Instantiate(_squareImagePrefab, transform);
-            _currentShape.Add(obj);
+            var obj = Instantiate(_squarePrefab, transform);
+            _currentSquares.Add(obj);
         }
 
-        foreach (var square in _currentShape)
+        foreach (var square in _currentSquares)
         {
             square.transform.position = Vector3.zero;
-            square.SetActive(false);
+            square.gameObject.SetActive(false);
         }
 
-        var squareRect = _squareImagePrefab.GetComponent<RectTransform>();
+        var squareRect = _squarePrefab.RectTransform;
         var moveDistance = new Vector2(squareRect.rect.width * squareRect.localScale.x,
             squareRect.rect.height * squareRect.localScale.y);
         
@@ -62,8 +108,8 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
                 bool active = shapeData.Board[row].Column[column];
                 if (active)
                 {
-                    _currentShape[currentIndex].SetActive(true);
-                    _currentShape[currentIndex].GetComponent<RectTransform>().localPosition = new Vector2(
+                    _currentSquares[currentIndex].gameObject.SetActive(true);
+                    _currentSquares[currentIndex].RectTransform.localPosition = new Vector2(
                         GetXPositionForShapeSquare(shapeData, column, moveDistance),
                         GetYPositionForShapeSquare(shapeData, row, moveDistance)
                     );

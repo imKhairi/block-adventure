@@ -5,6 +5,7 @@ using EditorAttributes;
 
 public class Grid : MonoBehaviour
 {
+    [SerializeField, Required] private ShapeStorage _shapeStorage;
     [SerializeField] private int _columns = 9;
     [SerializeField] private int _rows = 9;
     [SerializeField] private float _squaresGap = 3f;
@@ -112,5 +113,7 @@ public class Grid : MonoBehaviour
                 cell.ActivateSquare();
             }
         }
+
+        _shapeStorage.GetCurrentSelectedShape().DeactivateShape();
     }
 }

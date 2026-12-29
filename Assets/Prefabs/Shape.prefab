@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f5ef43d94fc0944d8bb67856e6f7f0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shape
-  _squareImagePrefab: {fileID: 7588215622767351025, guid: 0b243b77c75950349b0c1b63c333208a, type: 3}
+  _squarePrefab: {fileID: 1468865289926310966, guid: 0b243b77c75950349b0c1b63c333208a, type: 3}
   _shapeSelectedScale: {x: 0.8, y: 0.8, z: 0.8}
   _dragOffset: {x: 0, y: 150}
   CurrentShapeData: {fileID: 0}
