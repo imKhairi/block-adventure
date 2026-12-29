@@ -6,6 +6,7 @@ using EditorAttributes;
 public class Grid : MonoBehaviour
 {
     [SerializeField, Required] private ShapeStorage _shapeStorage;
+    [SerializeField, Required] private LineIndicator _lineIndicator;
     [SerializeField] private int _columns = 9;
     [SerializeField] private int _rows = 9;
     [SerializeField] private float _squaresGap = 3f;
@@ -53,7 +54,7 @@ public class Grid : MonoBehaviour
                 cell.name = $"Cell [{cellIndex}] ({column}, {row})";
                 cell.CellIndex = cellIndex;
                 cell.transform.localScale = new Vector3(_squareScale, _squareScale, _squareScale);
-                cell.SetImage(cellIndex % 2 == 0); // based on the index (even or odd)
+                cell.SetImage(_lineIndicator.GetGridSquareIndex(cellIndex) % 2 == 0);
                 _gridCells.Add(cell);
                 cellIndex++;
             }

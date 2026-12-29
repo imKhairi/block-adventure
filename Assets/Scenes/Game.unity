@@ -245,7 +245,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 96.9, y: -16.2}
+  m_AnchoredPosition: {x: 96.899994, y: -16.2}
   m_SizeDelta: {x: 62.06, y: 89.31}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &436891052
@@ -619,6 +619,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1104148335}
   - component: {fileID: 1104148336}
+  - component: {fileID: 1104148337}
   m_Layer: 5
   m_Name: Grid
   m_TagString: Untagged
@@ -658,6 +659,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Grid
   _shapeStorage: {fileID: 2071514676}
+  _lineIndicator: {fileID: 1104148337}
   _columns: 9
   _rows: 9
   _squaresGap: 3
@@ -665,6 +667,18 @@ MonoBehaviour:
   _startPosition: {x: -435, y: 420}
   _squareScale: 0.9
   _everySquareOffset: 0.5
+--- !u!114 &1104148337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1104148334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa56b46b42c85da49af99647d4993fb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LineIndicator
 --- !u!224 &1219041505 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3993752098229298544, guid: ffd84f5577bbb094f8b01dea29f34fd6, type: 3}
