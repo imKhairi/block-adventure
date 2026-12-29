@@ -9,6 +9,12 @@ public static class GameEvents
     /// The bool parameter indicates whether the player reached the best score or not.
     /// </summary>
     public static Action<bool> GameOver;
+    /// <summary>
+    /// Invoked when the best score bar needs to be updated.
+    /// The first int parameter is the current score, and the second int parameter is the best score.
+    /// </summary>
+    public static Action<int, int> UpdateBestScoreBar;
+
     public static Action ShapeDragEnded;
     public static Action ShapeDragFailed;
     public static Action NewShapesRequested;

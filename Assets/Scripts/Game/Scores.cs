@@ -15,7 +15,7 @@ public class Scores : MonoBehaviour
     [SerializeField, Required] private TMP_Text _scoreLabel;
 
     private int _currentScore;
-    private bool _newBestScore;
+    private bool _newBestScore; // TODO: Use this for gameover
     private BestScoreData _bestScore = new();
 
     private string _bestScoreFileName = "best_score";
@@ -52,8 +52,10 @@ public class Scores : MonoBehaviour
     private IEnumerator LoadDataFile()
     {
         _bestScore = BinaryDataStream.Read<BestScoreData>(_bestScoreFileName);
-        Debug.Log($"Best score loaded: {_bestScore.Score}");
         yield return new WaitForEndOfFrame();
+
+        GameEvents.UpdateBestScoreBar?.Invoke(_currentScore, _bestScore.Score);
+        Debug.Log($"Best score loaded: {_bestScore.Score}");
     }
 
     private void AddScore(int score)
@@ -63,12 +65,14 @@ public class Scores : MonoBehaviour
         {
             _newBestScore = true;
             _bestScore.Score = _currentScore;
+            SaveBestScore(true);
         }
 
+        GameEvents.UpdateBestScoreBar?.Invoke(_currentScore, _bestScore.Score);
         UpdateScoreLabel();
     }
 
-    private void SaveBestScore()
+    private void SaveBestScore(bool isNewBestScore = false)
     {
         BinaryDataStream.Save(_bestScore, _bestScoreFileName);
     }
