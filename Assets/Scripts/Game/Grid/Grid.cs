@@ -1,0 +1,95 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using EditorAttributes;
+
+public class Grid : MonoBehaviour
+{
+    [SerializeField] private int _columns = 9;
+    [SerializeField] private int _rows = 9;
+    [SerializeField] private float _squaresGap = 3f;
+    [SerializeField, Required] private GridCell _gridCellPrefab;
+    [SerializeField] private Vector2 _startPosition = new(-435f, 442f);
+    [SerializeField] private float _squareScale = .9f;
+    [SerializeField] private float _everySquareOffset = .5f;
+
+    private Vector2 _offset;
+    private List<GridCell> _gridSquares = new();
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        CreateGrid();
+    }
+
+    private void CreateGrid()
+    {
+        SpawnGridSquares();
+        SetGridSquaresPositions();
+    }
+
+    private void SpawnGridSquares()
+    {
+        // 0, 1, 2, 3, 4
+        // 5, 6, 7, 8, 9
+
+        int squareIndex = 0;
+        for (int row = 0; row < _rows; ++row)
+        {
+            for (int column = 0; column < _columns; ++column)
+            {
+                var cell = Instantiate(_gridCellPrefab, transform);
+                cell.name = $"Cell [{squareIndex}] ({column}, {row})";
+                cell.transform.localScale = new Vector3(_squareScale, _squareScale, _squareScale);
+                cell.SetImage(squareIndex % 2 == 0); // based on the index (even or odd)
+                _gridSquares.Add(cell);
+                squareIndex++;
+            }
+        }
+    }
+
+    private void SetGridSquaresPositions()
+    {
+        int columnNumber = 0;
+        int rowNumber = 0;
+        var squareGapNumber = Vector2.zero;
+        bool rowMoved = false;
+
+        var squareRect = _gridSquares[0].GetComponent<RectTransform>();
+        _offset.x = squareRect.rect.width * squareRect.transform.localScale.x + _everySquareOffset;
+        _offset.y = squareRect.rect.height * squareRect.transform.localScale.y + _everySquareOffset;
+
+        foreach (var cell in _gridSquares)
+        {
+            if (columnNumber + 1 > _columns)
+            {
+                squareGapNumber.x = 0;
+                // Go to the next column
+                columnNumber = 0;
+                rowNumber++;
+                rowMoved = false;
+            }
+
+            var posXOffset = _offset.x * columnNumber + (squareGapNumber.x * _squaresGap);
+            var posYOffset = _offset.y * rowNumber + (squareGapNumber.y * _squaresGap);
+
+            if (columnNumber > 0 && columnNumber % 3 == 0)
+            {
+                squareGapNumber.x++;
+                posXOffset += _squaresGap;
+            }
+
+            if (rowNumber > 0 && rowNumber % 3 == 0 && !rowMoved)
+            {
+                rowMoved = true;
+                squareGapNumber.y++;
+                posYOffset += _squaresGap;
+            }
+
+            cell.RectTransform.anchoredPosition = new(_startPosition.x + posXOffset, _startPosition.y - posYOffset);
+            cell.RectTransform.localPosition = new(_startPosition.x + posXOffset, _startPosition.y - posYOffset, 0);
+        
+            columnNumber++;
+        }
+    }
+}
