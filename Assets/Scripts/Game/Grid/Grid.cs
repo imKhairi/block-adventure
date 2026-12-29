@@ -184,7 +184,6 @@ public class Grid : MonoBehaviour
 
         if (colorToPlayBonusFor == Config.SquareColor.Unset)
         {
-            Debug.Log("Cnnot find color for bonus");
             return 0;
         }
 
