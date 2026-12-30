@@ -85,7 +85,7 @@ public class Scores : MonoBehaviour
         _scoreLabel.text = _currentScore.ToString();
 
         _scoreScaleTween.Kill(true);
-        _scoreScaleTween = _scoreLabel.transform.DOPunchScale(Vector3.one * 0.25f, 0.2f, 1, 1)
+        _scoreScaleTween = _scoreLabel.transform.DOPunchScale(Vector3.one * 0.3f, 0.2f, 1, 1)
             .SetLink(_scoreLabel.gameObject);
     }
 

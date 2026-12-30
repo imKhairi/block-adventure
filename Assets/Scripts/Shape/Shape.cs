@@ -25,7 +25,8 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
     private RectTransform _rectTransform;
     private Vector3 _defaultLocalScale;
     private int _totalActiveSquares;
-    private bool _shapeDraggable;
+    private bool _isDragging;
+    private Vector2 _targetDragLocalPos;
     private Canvas _canvas;
     private Vector3 _spawnLocalPosition;
     private bool _shapeActive;
@@ -36,7 +37,6 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
         _rectTransform = GetComponent<RectTransform>();
         _defaultLocalScale = _rectTransform.localScale;
         _canvas = GetComponentInParent<Canvas>();
-        _shapeDraggable = true;
         _spawnLocalPosition = _rectTransform.localPosition;
         _shapeActive = true;
     }
@@ -51,6 +51,14 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
     {
         GameEvents.ShapeDragFailed -= OnShapeDragFailed;
         GameEvents.SetShapeInactive -= SetShapeInactive;
+    }
+
+    private void Update()
+    {
+        if (_isDragging)
+        {
+            _rectTransform.localPosition = Vector3.Lerp(_rectTransform.localPosition, _targetDragLocalPos, Time.deltaTime * 30f);
+        }
     }
 
     public bool IsOnStartPosition()
@@ -284,27 +292,32 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        _isDragging = true;
         _rectTransform.localScale = _shapeSelectedScale;
         _sfxPickup.Play();
     }
 
     public void OnDrag(PointerEventData eventData)
     {
-        _rectTransform.anchorMin = Vector2.zero;
-        _rectTransform.anchorMax = Vector2.zero;
-        _rectTransform.pivot = Vector2.zero;
+        // _rectTransform.anchorMin = Vector2.zero;
+        // _rectTransform.anchorMax = Vector2.zero;
+        // _rectTransform.pivot = Vector2.zero;
 
         RectTransformUtility.ScreenPointToLocalPointInRectangle(_canvas.transform as RectTransform,
             eventData.position, Camera.main, out var pos);
 
-        _rectTransform.localPosition = pos + _dragOffset;
+        var targetPos = pos + _dragOffset;
+        _targetDragLocalPos = targetPos;
+        // _rectTransform.localPosition = pos + _dragOffset;
+        
 
         // Make it centered on the horizontal axis
-        _rectTransform.localPosition -= Vector3.right * (_rectTransform.rect.width / 2);
+        // _rectTransform.localPosition -= Vector3.right * (_rectTransform.rect.width / 2);
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
+        _isDragging = false;
         _rectTransform.localScale = _defaultLocalScale;
         _sfxDrop.Play();
 

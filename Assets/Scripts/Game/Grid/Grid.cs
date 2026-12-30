@@ -16,6 +16,7 @@ public class Grid : MonoBehaviour
     [SerializeField] private float _everySquareOffset = .5f;
     [SerializeField, Required] private SquareTextureData _squareTextureData;
     [SerializeField, Required] private RequestNewShapeButton _requestNewShapeButton;
+    [SerializeField, Required] private AudioSource _sfxLineCompleted;
 
     private Vector2 _offset;
     private List<GridCell> _gridCells = new();
@@ -115,7 +116,7 @@ public class Grid : MonoBehaviour
         }
     }
 
-    private void CheckIfAnyLineIsCompleted()
+    private void ResolveCompletedAreas()
     {
         List<int[]> lines = new();
 
@@ -152,15 +153,19 @@ public class Grid : MonoBehaviour
         // This function needs to be called before CheckIfSquaresAreCompleted
         _colorsInTheGrid = GetAllColorsInTheGrid();
 
-        var completedLines = CheckIfSquaresAreCompleted(lines);
-        if (completedLines >= 2)
+        var completedLines = ClearCompletedAreas(lines);
+        if (completedLines > 0)
         {
-            GameEvents.ShowCongratsWritings?.Invoke();
+            _sfxLineCompleted.Play();
+            
+            var totalScores = 10 * completedLines;
+            var bonusScores = ShouldPlayColorBonusAnimation();
+            GameEvents.AddScores?.Invoke(totalScores + bonusScores);
         }
 
-        var totalScores = 10 * completedLines;
-        var bonusScores = ShouldPlayColorBonusAnimation();
-        GameEvents.AddScores?.Invoke(totalScores + bonusScores);
+        if (completedLines >= 2)
+            GameEvents.ShowCongratsWritings?.Invoke();
+
         GameEvents.CheckIfPlayerLost?.Invoke();
     }
 
@@ -197,7 +202,10 @@ public class Grid : MonoBehaviour
         return 50;
     }
     
-    private int CheckIfSquaresAreCompleted(List<int[]> data)
+    /// <summary>
+    /// Clears the completed areas and returns the number of lines completed.
+    /// </summary>
+    private int ClearCompletedAreas(List<int[]> data)
     {
         List<int[]> completedLines = new();
 
@@ -232,16 +240,8 @@ public class Grid : MonoBehaviour
                 completed = true;
             }
 
-            foreach (var cellIndex in line)
-            {
-                var comp = _gridCells[cellIndex];
-                comp.ClearOccupied();
-            }
-
             if (completed)
-            {
                 linesCompleted++;
-            }
         }
 
         return linesCompleted;
@@ -431,7 +431,7 @@ public class Grid : MonoBehaviour
                 GameEvents.SetShapeInactive?.Invoke();
             }
 
-            CheckIfAnyLineIsCompleted();
+            ResolveCompletedAreas();
         }
         else
         {

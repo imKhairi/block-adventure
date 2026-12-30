@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using EditorAttributes;
+using DG.Tweening;
 
 public class GridCell : MonoBehaviour
 {
@@ -20,6 +21,7 @@ public class GridCell : MonoBehaviour
     private int _cellIndex;
     private bool _cellOccupied;
     private Config.SquareColor _currentSquareColor = Config.SquareColor.Unset;
+    private Tween _scaleTween;
 
     private void Reset()
     {
@@ -78,12 +80,6 @@ public class GridCell : MonoBehaviour
         return _currentSquareColor;
     }
 
-    // TODO: Remove this temporary method
-    public bool IsHovered()
-    {
-        return _hoverImage.gameObject.activeSelf;
-    }
-
     public void PlaceSquare(Config.SquareColor color)
     {
         _currentSquareColor = color;
@@ -96,19 +92,24 @@ public class GridCell : MonoBehaviour
         _activeImage.gameObject.SetActive(true);
         _selected = true;
         _cellOccupied = true;
+
+        _scaleTween?.Kill(true);
+        _scaleTween = _activeImage.transform.DOScale(Vector3.one, 0)
+            .SetLink(_activeImage.gameObject);
     }
 
     public void DeactivateSquare()
     {
         _currentSquareColor = Config.SquareColor.Unset;
-        _activeImage.gameObject.SetActive(false);
-    }
-
-    public void ClearOccupied()
-    {
-        _currentSquareColor = Config.SquareColor.Unset;
         _selected = false;
         _cellOccupied = false;
+
+        _scaleTween?.Kill(true);
+        _scaleTween = _activeImage.transform.DOScale(Vector3.one * .1f, 0.25f)
+            .SetEase(Ease.InOutBack)
+            .From(Vector3.one)
+            .OnComplete(() => _activeImage.gameObject.SetActive(false))
+            .SetLink(_activeImage.gameObject);
     }
 
     public void SetImage(bool setFirstImage)
