@@ -3747,7 +3747,7 @@ MonoBehaviour:
   _rows: 9
   _squaresGap: 3
   _gridCellPrefab: {fileID: 8291446995191975072, guid: ccff914488fcf9e42adcd4d533b6e714, type: 3}
-  _startPosition: {x: -435, y: 420}
+  _startPosition: {x: -425, y: 420}
   _squareScale: 0.9
   _everySquareOffset: 0.5
   _squareTextureData: {fileID: 11400000, guid: 0c9d3e1328c22f043abcd775f5d99f8b, type: 2}
