@@ -12,20 +12,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b55634c580f1794f8faf36831be7f5a, type: 3}
   m_Name: Active Square Texture Data
   m_EditorClassIdentifier: Assembly-CSharp::SquareTextureData
-  _thresholdVal: 100
+  _currentThresholdVal: 50
   _activeSquareTextures:
   - Texture: {fileID: -6429493399158520243, guid: 978727045a35c374fbf660fab17f725e, type: 3}
     SquareColor: 2
+    ParticleColor: {r: 0, g: 0.41176474, b: 0.67058825, a: 1}
   - Texture: {fileID: 8821927308724930340, guid: 69b36c607580a2a49aefc69aba68c65a, type: 3}
     SquareColor: 3
+    ParticleColor: {r: 0.9450981, g: 0.59607846, b: 0, a: 1}
   - Texture: {fileID: -5270777365874322635, guid: f8bcf122409d0c94185fede4d343f5ae, type: 3}
     SquareColor: 4
+    ParticleColor: {r: 0.058823533, g: 0.67058825, b: 0.62352943, a: 1}
   - Texture: {fileID: 6358040702757662528, guid: 1a505fceae89df048bfb3958d6481f49, type: 3}
     SquareColor: 5
+    ParticleColor: {r: 0.9725491, g: 0.8078432, b: 0.1254902, a: 1}
   - Texture: {fileID: -4987337320017983735, guid: 92c07f6cefd4c164e864b336dfe81c4e, type: 3}
     SquareColor: 6
+    ParticleColor: {r: 0.6117647, g: 0.7490196, b: 0.13725491, a: 1}
   - Texture: {fileID: -7381184880430962403, guid: e473aed9d9bdc7845a6a10f34860baf9, type: 3}
     SquareColor: 7
+    ParticleColor: {r: 0.86666673, g: 0.28235295, b: 0.5803922, a: 1}
   - Texture: {fileID: -1629362560720184693, guid: bc75d2096c0df83488a37b972a87cdd9, type: 3}
     SquareColor: 8
+    ParticleColor: {r: 0.5568628, g: 0.2392157, b: 0.5647059, a: 1}
   _currentColor: 2

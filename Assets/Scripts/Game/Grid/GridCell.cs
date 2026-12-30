@@ -10,6 +10,7 @@ public class GridCell : MonoBehaviour
     [SerializeField, Required] private Image _normalImage;
     [SerializeField, Required] private Image _hoverImage;
     [SerializeField, Required] private Image _activeImage;
+    [SerializeField] private ParticleSystem _fxClear;
     [SerializeField] private List<Sprite> _normalSprites = new();
 
     public RectTransform RectTransform => _rectTransform;
@@ -100,6 +101,15 @@ public class GridCell : MonoBehaviour
 
     public void DeactivateSquare()
     {
+        if (_fxClear)
+        {
+            // change particle color to match square color
+            Color targetColor = SquareTextureData.ParticleColorBySquareColor[_currentSquareColor];
+            var main = _fxClear.main;
+            main.startColor = targetColor;
+            _fxClear.Play();
+        }
+
         _currentSquareColor = Config.SquareColor.Unset;
         _selected = false;
         _cellOccupied = false;
