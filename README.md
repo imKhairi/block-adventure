@@ -34,3 +34,9 @@ Plugins:
 
 CodePlanStudio's Tutorial Playlist:
 - https://youtube.com/playlist?list=PL17UdFXqPr_cFumTzS4PvIc1mhW79umG8
+
+---
+
+https://github.com/user-attachments/assets/bb4a7b95-5082-43cd-994a-30a2bbc659d1
+
+(sorry for skill issue😅)
