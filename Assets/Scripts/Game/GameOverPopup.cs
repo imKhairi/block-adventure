@@ -12,6 +12,7 @@ public class GameOverPopup : MonoBehaviour
     [SerializeField, Required] private RectTransform _losePopup;
     [SerializeField, Required] private RectTransform _newBestScorePopup;
     [SerializeField, Required] private TMP_Text _scoreLabel;
+    [SerializeField, Required] private AudioSource _sfxShow;
 
     private Sequence _openSequence;
 
@@ -46,6 +47,7 @@ public class GameOverPopup : MonoBehaviour
         _losePopup.gameObject.SetActive(isNewBestScore == false);
         _newBestScorePopup.gameObject.SetActive(isNewBestScore == true);
         _scoreLabel.text = _scores.CurrentScore.ToString();
+        _sfxShow.Play();
 
         _openSequence?.Kill(true);
         _openSequence = DOTween.Sequence()

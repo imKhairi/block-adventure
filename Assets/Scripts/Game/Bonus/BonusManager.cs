@@ -4,6 +4,7 @@ using EditorAttributes;
 
 public class BonusManager : MonoBehaviour
 {
+    [SerializeField, Required] private AudioSource _sfxBonus;
     [SerializeField] private List<Bonus> _bonuses;
 
     private void OnEnable()
@@ -23,12 +24,12 @@ public class BonusManager : MonoBehaviour
             return;
 
         Bonus selectedBonus = null;
-
         foreach (var bonus in _bonuses)
         {
             if (bonus.Color == color)
             {
                 selectedBonus = bonus;
+                break;
             }
         }
 
@@ -38,6 +39,7 @@ public class BonusManager : MonoBehaviour
             return;
         }
 
+        _sfxBonus.Play();
         selectedBonus.ShowTemporary();
     }
 }

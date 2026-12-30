@@ -5,6 +5,7 @@ using EditorAttributes;
 
 public class CongratsWritings : MonoBehaviour
 {
+    [SerializeField, Required] private AudioSource _sfxShow;
     [SerializeField] private List<WritingShape> _writings;
     
     private void OnEnable()
@@ -25,5 +26,7 @@ public class CongratsWritings : MonoBehaviour
             
         var index = Random.Range(0, _writings.Count);
         _writings[index].ShowTemporary();
+
+        _sfxShow.Play();
     }
 }
