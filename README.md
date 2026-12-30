@@ -7,7 +7,7 @@ Puzzle game project based on CodePlanStudio's tutorial playlist (see Credits for
 - Sound effects for button clicks, picking up and dropping shapes, clearing lines, game over, congratulatory messages, and color clear bonuses.
 - Tween animations when the Settings and Game Over windows open.
 - Punch-scale effects when requesting a new shape and when the score changes.
-- Cells scale down when cleared.
+- Cells scale down and play particle effects when cleared.
 - Smoother shape dragging.
 
 ## Unity version
