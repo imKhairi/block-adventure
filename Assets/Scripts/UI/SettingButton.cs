@@ -16,6 +16,11 @@ public class SettingButton : MonoBehaviour
     {
         _settingsPanelDefaultScaleX = _settingsPanel.localScale.x;
         _settingsPanel.localScale = new Vector3(0f, _settingsPanel.localScale.y, _settingsPanel.localScale.z);
+
+        if (Application.platform == RuntimePlatform.Android)
+        {
+            Application.targetFrameRate = 60;
+        }
     }
 
     private void OnEnable()

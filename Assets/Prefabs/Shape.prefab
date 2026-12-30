@@ -185,7 +185,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Shape
   _squarePrefab: {fileID: 1468865289926310966, guid: 0b243b77c75950349b0c1b63c333208a, type: 3}
   _shapeSelectedScale: {x: 0.8, y: 0.8, z: 0.8}
-  _dragOffset: {x: 0, y: 150}
+  _dragOffset: {x: 0, y: 180}
   _sfxPickup: {fileID: 4788251570488461342}
   _sfxDrop: {fileID: 3569172760472604023}
   CurrentShapeData: {fileID: 0}

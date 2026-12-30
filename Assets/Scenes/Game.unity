@@ -1079,8 +1079,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -776}
-  m_SizeDelta: {x: 1238, y: 440}
+  m_AnchoredPosition: {x: 0, y: -1069.09}
+  m_SizeDelta: {x: 1541.72, y: 1026.19}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &291302426
 MonoBehaviour:
@@ -1213,7 +1213,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3661127254784894953, guid: f42069ddd66b12148ae6d67a5351cc6a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -38.5
       objectReference: {fileID: 0}
     - target: {fileID: 3661127254784894953, guid: f42069ddd66b12148ae6d67a5351cc6a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1610,8 +1610,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 75.900024, y: 0}
-  m_SizeDelta: {x: 51.8, y: 74.54}
+  m_AnchoredPosition: {x: 75.900024, y: -38.5}
+  m_SizeDelta: {x: 58.23, y: 83.793}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &436891052
 MonoBehaviour:
@@ -1720,7 +1720,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScaleOnPress
   _target: {fileID: 436891051}
-  _scaleMultiplier: 0.6
+  _scaleMultiplier: 0.85
 --- !u!114 &436891056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3246,7 +3246,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -38.5}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1003750289
@@ -3300,7 +3300,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -213.5, y: -228.5}
+  m_AnchoredPosition: {x: -213.5, y: -313}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1034963955
@@ -4201,7 +4201,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 259, y: -251}
+  m_AnchoredPosition: {x: 259, y: -335.49994}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &1278402278 stripped
@@ -4614,7 +4614,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: eec97d482248e4e4bb6f59698de8e5d6, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.4
+  m_Volume: 0.85
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -4707,7 +4707,7 @@ Transform:
   m_GameObject: {fileID: 1508762197}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.09107, y: 3.14998, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4905,7 +4905,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4187415705461727703, guid: d7c58a1f5b5c8ea4ab7de1cbcf3e869f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -38.5
       objectReference: {fileID: 0}
     - target: {fileID: 4187415705461727703, guid: d7c58a1f5b5c8ea4ab7de1cbcf3e869f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -5616,9 +5616,9 @@ RectTransform:
   - {fileID: 2071514675}
   - {fileID: 1622042601}
   - {fileID: 1034963954}
+  - {fileID: 1256094790}
   - {fileID: 1637027558}
   - {fileID: 2118717735}
-  - {fileID: 1256094790}
   - {fileID: 486151931}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -5893,7 +5893,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 152.6}
+  m_SizeDelta: {x: 0, y: 226.5}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &2005640216
 MonoBehaviour:
