@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using EditorAttributes;
+using DG.Tweening;
 
 [RequireComponent(typeof(RectTransform))]
 public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
@@ -11,6 +12,10 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
     [SerializeField] private Vector3 _shapeSelectedScale = Vector3.one;
     [SerializeField] private Vector2 _dragOffset = new (0, 150f);
 
+    [Header("FX")]
+    [SerializeField, Required] private AudioSource _sfxPickup;
+    [SerializeField, Required] private AudioSource _sfxDrop;
+
     [HideInInspector]
     public ShapeData CurrentShapeData;
 
@@ -18,17 +23,18 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
 
     private List<ShapeSquare> _currentSquares = new();
     private RectTransform _rectTransform;
-    private Vector3 _shapeDefaultScale;
+    private Vector3 _defaultLocalScale;
     private int _totalActiveSquares;
     private bool _shapeDraggable;
     private Canvas _canvas;
     private Vector3 _spawnLocalPosition;
     private bool _shapeActive;
+    private Tween _scaleTween;
 
     private void Awake()
     {
         _rectTransform = GetComponent<RectTransform>();
-        _shapeDefaultScale = _rectTransform.localScale;
+        _defaultLocalScale = _rectTransform.localScale;
         _canvas = GetComponentInParent<Canvas>();
         _shapeDraggable = true;
         _spawnLocalPosition = _rectTransform.localPosition;
@@ -102,6 +108,10 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
     {
         CreateShape(shapeData);
         _rectTransform.localPosition = _spawnLocalPosition;
+
+        _scaleTween?.Kill(true);
+        _scaleTween = _rectTransform.DOPunchScale(Vector3.one * 0.2f, 0.2f, 1, 1)
+            .SetLink(gameObject);
     }
 
     public void CreateShape(ShapeData shapeData)
@@ -275,6 +285,7 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
     public void OnBeginDrag(PointerEventData eventData)
     {
         _rectTransform.localScale = _shapeSelectedScale;
+        _sfxPickup.Play();
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -294,7 +305,9 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        _rectTransform.localScale = _shapeDefaultScale;
+        _rectTransform.localScale = _defaultLocalScale;
+        _sfxDrop.Play();
+
         GameEvents.ShapeDragEnded?.Invoke();
     }
 
@@ -303,5 +316,9 @@ public class Shape : MonoBehaviour, IPointerClickHandler, IPointerUpHandler,
     private void OnShapeDragFailed()
     {
         _rectTransform.localPosition = _spawnLocalPosition;
+
+        _scaleTween?.Kill(true);
+        _scaleTween = _rectTransform.DOPunchScale(Vector3.one * 0.2f, 0.2f, 1, 1)
+            .SetLink(gameObject);
     }
 }

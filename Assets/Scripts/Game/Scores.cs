@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using TMPro;
 using EditorAttributes;
-using System.Collections;
+using DG.Tweening;
 
 [Serializable]
 public class BestScoreData
@@ -18,8 +18,9 @@ public class Scores : MonoBehaviour
     public int CurrentScore => _currentScore;
 
     private int _currentScore;
-    private bool _newBestScore; // TODO: Use this for gameover
+    private bool _newBestScore;
     private BestScoreData _bestScore = new();
+    private Tween _scoreScaleTween;
 
     private string _bestScoreFileName = "best_score";
 
@@ -35,8 +36,6 @@ public class Scores : MonoBehaviour
             _bestScore.Score = 0;
             Debug.Log("No best score file found. Starting with a score of 0.");
         }
-
-        GameEvents.UpdateBestScoreBar?.Invoke(_currentScore, _bestScore.Score);
     }
 
     private void OnEnable()
@@ -58,6 +57,7 @@ public class Scores : MonoBehaviour
         _newBestScore = false;
         _squareTextureData.SetStartColor();
         UpdateScoreLabel();
+        GameEvents.UpdateBestScoreBar?.Invoke(_currentScore, _bestScore.Score);
     }
 
     private void AddScore(int score)
@@ -83,6 +83,10 @@ public class Scores : MonoBehaviour
     private void UpdateScoreLabel()
     {
         _scoreLabel.text = _currentScore.ToString();
+
+        _scoreScaleTween.Kill(true);
+        _scoreScaleTween = _scoreLabel.transform.DOPunchScale(Vector3.one * 0.25f, 0.2f, 1, 1)
+            .SetLink(_scoreLabel.gameObject);
     }
 
     private void UpdateSquareColor()
